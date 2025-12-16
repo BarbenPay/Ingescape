@@ -1,0 +1,1030 @@
+{
+    "extensions": {
+        "eventsTimeline": {
+            "events": [
+            ],
+            "patterns": [
+            ],
+            "timelines": [
+                {
+                    "eventInstances": [
+                    ],
+                    "name": "Timeline_1",
+                    "order": 0,
+                    "patternInstances": [
+                    ]
+                }
+            ]
+        }
+    },
+    "library": {
+        "classes": [
+            {
+                "className": "task_agent",
+                "color": 0,
+                "definition": {
+                    "inputs": [
+                        {
+                            "name": "task_input",
+                            "type": "STRING"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "name": "task_response",
+                            "type": "STRING"
+                        }
+                    ]
+                },
+                "description": "",
+                "icon": -1,
+                "package": "",
+                "plugin": "ingescape_class",
+                "uuid": "a61a4753-ad7d-4fbc-a7a5-745e11b5aca7",
+                "version": ""
+            },
+            {
+                "className": "Whiteboard",
+                "color": 0,
+                "definition": {
+                    "inputs": [
+                        {
+                            "name": "title",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "backgroundColor",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "labelsVisible",
+                            "type": "BOOL"
+                        },
+                        {
+                            "name": "chatMessage",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "clear",
+                            "type": "IMPULSION"
+                        },
+                        {
+                            "name": "ui_command",
+                            "type": "STRING"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "name": "windowWidth",
+                            "type": "INTEGER"
+                        },
+                        {
+                            "name": "windowHeight",
+                            "type": "INTEGER"
+                        },
+                        {
+                            "name": "whiteboardWidth",
+                            "type": "INTEGER"
+                        },
+                        {
+                            "name": "whiteboardHeight",
+                            "type": "INTEGER"
+                        },
+                        {
+                            "name": "lastChatMessage",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "lastAction",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "ui_error",
+                            "type": "STRING"
+                        }
+                    ],
+                    "services": [
+                        {
+                            "arguments": [
+                                {
+                                    "name": "title",
+                                    "type": "STRING"
+                                }
+                            ],
+                            "name": "setTitle"
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "color",
+                                    "type": "STRING"
+                                }
+                            ],
+                            "name": "setBackgroundColor"
+                        },
+                        {
+                            "name": "getWindowSize",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "width",
+                                            "type": "INTEGER"
+                                        },
+                                        {
+                                            "name": "height",
+                                            "type": "INTEGER"
+                                        }
+                                    ],
+                                    "name": "getWindowSizeResult"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "getWhiteboardSize",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "width",
+                                            "type": "INTEGER"
+                                        },
+                                        {
+                                            "name": "height",
+                                            "type": "INTEGER"
+                                        }
+                                    ],
+                                    "name": "getWhiteboardSizeResult"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "message",
+                                    "type": "STRING"
+                                }
+                            ],
+                            "name": "chat"
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "name",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "message",
+                                    "type": "STRING"
+                                }
+                            ],
+                            "name": "chatAs"
+                        },
+                        {
+                            "name": "snapshot",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "base64Png",
+                                            "type": "DATA"
+                                        }
+                                    ],
+                                    "name": "snapshotResult"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "clear"
+                        },
+                        {
+                            "name": "showLabels"
+                        },
+                        {
+                            "name": "hideLabels"
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "type",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "x",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "y",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "width",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "height",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "fill",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "stroke",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "strokeWidth",
+                                    "type": "DOUBLE"
+                                }
+                            ],
+                            "name": "addShape",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "elementId",
+                                            "type": "INTEGER"
+                                        }
+                                    ],
+                                    "name": "elementCreated"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "text",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "x",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "y",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "color",
+                                    "type": "STRING"
+                                }
+                            ],
+                            "name": "addText",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "elementId",
+                                            "type": "INTEGER"
+                                        }
+                                    ],
+                                    "name": "elementCreated"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "base64",
+                                    "type": "DATA"
+                                },
+                                {
+                                    "name": "x",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "y",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "width",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "height",
+                                    "type": "DOUBLE"
+                                }
+                            ],
+                            "name": "addImage",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "elementId",
+                                            "type": "INTEGER"
+                                        }
+                                    ],
+                                    "name": "elementCreated"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "url",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "x",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "y",
+                                    "type": "DOUBLE"
+                                }
+                            ],
+                            "name": "addImageFromUrl",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "elementId",
+                                            "type": "INTEGER"
+                                        }
+                                    ],
+                                    "name": "elementCreated"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "elementId",
+                                    "type": "INTEGER"
+                                }
+                            ],
+                            "name": "remove",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "succeeded",
+                                            "type": "BOOL"
+                                        }
+                                    ],
+                                    "name": "actionResult"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "elementId",
+                                    "type": "INTEGER"
+                                },
+                                {
+                                    "name": "dx",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "dy",
+                                    "type": "DOUBLE"
+                                }
+                            ],
+                            "name": "translate",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "succeeded",
+                                            "type": "BOOL"
+                                        }
+                                    ],
+                                    "name": "actionResult"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "elementId",
+                                    "type": "INTEGER"
+                                },
+                                {
+                                    "name": "x",
+                                    "type": "DOUBLE"
+                                },
+                                {
+                                    "name": "y",
+                                    "type": "DOUBLE"
+                                }
+                            ],
+                            "name": "moveTo",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "succeeded",
+                                            "type": "BOOL"
+                                        }
+                                    ],
+                                    "name": "actionResult"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "elementId",
+                                    "type": "INTEGER"
+                                },
+                                {
+                                    "name": "property",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "STRING"
+                                }
+                            ],
+                            "name": "setStringProperty",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "succeeded",
+                                            "type": "BOOL"
+                                        }
+                                    ],
+                                    "name": "actionResult"
+                                }
+                            ]
+                        },
+                        {
+                            "arguments": [
+                                {
+                                    "name": "elementId",
+                                    "type": "INTEGER"
+                                },
+                                {
+                                    "name": "property",
+                                    "type": "STRING"
+                                },
+                                {
+                                    "name": "value",
+                                    "type": "DOUBLE"
+                                }
+                            ],
+                            "name": "setDoubleProperty",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "succeeded",
+                                            "type": "BOOL"
+                                        }
+                                    ],
+                                    "name": "actionResult"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "getElementIds",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "jsonArray",
+                                            "type": "STRING"
+                                        }
+                                    ],
+                                    "name": "elementIds"
+                                }
+                            ]
+                        },
+                        {
+                            "name": "getElements",
+                            "replies": [
+                                {
+                                    "arguments": [
+                                        {
+                                            "name": "jsonArray",
+                                            "type": "STRING"
+                                        }
+                                    ],
+                                    "name": "elements"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "description": "",
+                "icon": -1,
+                "package": "",
+                "plugin": "ingescape_class",
+                "uuid": "01ebb755-6c81-4e6e-93f5-f9bae9bdb4da",
+                "version": ""
+            },
+            {
+                "className": "llm_agent",
+                "color": 0,
+                "definition": {
+                    "inputs": [
+                        {
+                            "name": "prompt_input",
+                            "type": "STRING"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "name": "response_output",
+                            "type": "STRING"
+                        }
+                    ]
+                },
+                "description": "",
+                "icon": -1,
+                "package": "",
+                "plugin": "ingescape_class",
+                "uuid": "6fc23b15-d0f9-453c-a5bd-bbe6f7761d25",
+                "version": ""
+            },
+            {
+                "className": "manager_agent",
+                "color": 0,
+                "definition": {
+                    "inputs": [
+                        {
+                            "name": "llm_response",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "user_input",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "task_response",
+                            "type": "STRING"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "name": "request_to_llm",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "request_to_task",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "request_email_analysis",
+                            "type": "IMPULSION"
+                        }
+                    ]
+                },
+                "description": "",
+                "icon": -1,
+                "package": "",
+                "plugin": "ingescape_class",
+                "uuid": "9e8dfcee-e2df-46a2-b1e9-2bdf9ecf67c3",
+                "version": ""
+            },
+            {
+                "className": "email_agent",
+                "color": 0,
+                "definition": {
+                    "inputs": [
+                        {
+                            "name": "check_emails",
+                            "type": "IMPULSION"
+                        },
+                        {
+                            "name": "set_email_address",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "set_email_token_access",
+                            "type": "STRING"
+                        },
+                        {
+                            "name": "set_imap_server",
+                            "type": "STRING"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "name": "emails_json",
+                            "type": "STRING"
+                        }
+                    ]
+                },
+                "description": "",
+                "icon": -1,
+                "package": "",
+                "plugin": "ingescape_class",
+                "uuid": "3deeaba2-3424-4e51-9369-29db3c5ad3be",
+                "version": ""
+            },
+            {
+                "className": "input_keyboard_agent",
+                "color": 0,
+                "definition": {
+                    "inputs": [
+                        {
+                            "name": "start",
+                            "type": "IMPULSION"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "name": "keyboard_return",
+                            "type": "STRING"
+                        }
+                    ]
+                },
+                "description": "",
+                "icon": -1,
+                "package": "",
+                "plugin": "ingescape_class",
+                "uuid": "a3399c56-20b2-43c8-8832-a8d73c998824",
+                "version": ""
+            }
+        ]
+    },
+    "systemViews": [
+        {
+            "children": [
+                {
+                    "agent": {
+                        "instances": [
+                            {
+                                "commandLine": "C:\\Users\\jeanb\\Documents\\Ingescape\\sandbox\\venv\\Scripts\\python.exe src/main.py --device Ethernet --port 5670 --name task_agent",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "5254ac62-b435-485a-a146-a4b8c17c24e2"
+                            }
+                        ]
+                    },
+                    "class": "a61a4753-ad7d-4fbc-a7a5-745e11b5aca7",
+                    "height": 122,
+                    "name": "task_agent",
+                    "simulationTime": 5000,
+                    "uuid": "c16023de-6164-42c0-b96f-8e4e0b2c27c4",
+                    "width": 250,
+                    "x": -204.88786722485503,
+                    "y": 1626.7981329308923,
+                    "z": 3.789999999999963
+                },
+                {
+                    "agent": {
+                        "instances": [
+                            {
+                                "commandLine": "C:\\Users\\jeanb\\Downloads\\Whiteboard-win64\\Whiteboard-win64\\Whiteboard.exe",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "c4755a6d-7698-44a0-86f6-662bdd6bf0d6"
+                            }
+                        ]
+                    },
+                    "class": "01ebb755-6c81-4e6e-93f5-f9bae9bdb4da",
+                    "height": 235.5570088458516,
+                    "name": "Whiteboard",
+                    "simulationTime": 5000,
+                    "uuid": "ed333785-ac6e-4eb0-996b-30796228640a",
+                    "width": 371.5874568320665,
+                    "x": -882.7892709023304,
+                    "y": 1345.7991838395085,
+                    "z": 2.3699999999999934
+                },
+                {
+                    "agent": {
+                        "instances": [
+                            {
+                                "commandLine": "C:\\Users\\jeanb\\Documents\\Ingescape\\sandbox\\venv\\Scripts\\python.exe src/main.py --device Ethernet --port 5670 --name llm_agent",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "ea89dbca-745a-4b7e-9f95-dc61a45f1882"
+                            }
+                        ]
+                    },
+                    "class": "6fc23b15-d0f9-453c-a5bd-bbe6f7761d25",
+                    "height": 100,
+                    "name": "llm_agent",
+                    "simulationTime": 5000,
+                    "uuid": "0a2223bf-4466-4771-b918-a9100ef14d4e",
+                    "width": 250,
+                    "x": 793.3055237080944,
+                    "y": 1061.5083525232858,
+                    "z": 3.8099999999999627
+                },
+                {
+                    "data": {
+                        "entries": [
+                        ],
+                        "value_type": "IMPULSION"
+                    },
+                    "height": 60,
+                    "isExpanded": true,
+                    "name": "",
+                    "tool": "com.ingescape.circle.tool.writer",
+                    "uuid": "52958f15-4f84-464f-a1e6-7f10401f125b",
+                    "width": 250,
+                    "x": -1336.4734288733393,
+                    "y": 1725.5288045428497,
+                    "z": 3.8199999999999625
+                },
+                {
+                    "data": {
+                        "data_decoder": "BINARY",
+                        "mostRecentFirst": true,
+                        "msg_type": "",
+                        "proto_file_path": "",
+                        "showTimestamps": true,
+                        "string_decoder": "PLAIN_TEXT"
+                    },
+                    "height": 75,
+                    "isExpanded": true,
+                    "name": "",
+                    "tool": "com.ingescape.circle.tool.observer",
+                    "uuid": "eb4483df-ccdb-4e30-abbf-37bd997fc7ee",
+                    "width": 250,
+                    "x": -294.69260714086545,
+                    "y": 1023.6997867215059,
+                    "z": 2.289999999999995
+                },
+                {
+                    "agent": {
+                        "instances": [
+                            {
+                                "commandLine": "C:\\Users\\jeanb\\Documents\\Ingescape\\sandbox\\venv\\Scripts\\python.exe src/main.py --device Ethernet --port 5670 --name manager_agent",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "fc13d65e-f3ec-4483-a832-2939b1bec380"
+                            },
+                            {
+                                "commandLine": "C:\\Project Environment\\AssistantAI\\.venv\\Scripts\\python.exe src/main.py --device Ethernet --port 5670 --name manager_agent",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "ac37290e-1753-4d21-99f7-a689feacb8f7"
+                            }
+                        ]
+                    },
+                    "class": "9e8dfcee-e2df-46a2-b1e9-2bdf9ecf67c3",
+                    "height": 144,
+                    "name": "manager_agent",
+                    "simulationTime": 5000,
+                    "uuid": "63b26cfa-bdc9-474d-b6be-50e552a2d529",
+                    "width": 250,
+                    "x": -194.07418566672953,
+                    "y": 1439.1655623215338,
+                    "z": 3.7699999999999636
+                },
+                {
+                    "agent": {
+                        "instances": [
+                            {
+                                "commandLine": "C:\\Users\\jeanb\\Documents\\Ingescape\\sandbox\\venv\\Scripts\\python.exe src/main.py --device Ethernet --port 5670 --name email_agent",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "6ab291e3-c4de-4ded-bcce-bdce1eb3bfc4"
+                            }
+                        ]
+                    },
+                    "class": "3deeaba2-3424-4e51-9369-29db3c5ad3be",
+                    "height": 166,
+                    "name": "email_agent",
+                    "simulationTime": 5000,
+                    "uuid": "1dcdee90-6bc8-4ced-97ac-5d5471147c26",
+                    "width": 250,
+                    "x": 511.8508624309741,
+                    "y": 1664.6192867849652,
+                    "z": 3.8299999999999623
+                },
+                {
+                    "agent": {
+                        "instances": [
+                            {
+                                "commandLine": "C:\\Users\\jeanb\\Documents\\Ingescape\\sandbox\\venv\\Scripts\\python.exe src/main.py --device Ethernet --port 5670 --name input_keyboard_agent",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "f37ea31c-1f18-4bbe-87c0-374b719c6ed6"
+                            },
+                            {
+                                "commandLine": "C:\\Project Environment\\AssistantAI\\.venv\\Scripts\\python.exe src/main.py --device Ethernet --port 5670 --name input_keyboard_agent",
+                                "hostname": "PC_JB",
+                                "ip": "192.168.1.13",
+                                "isAttachedToCircle": false,
+                                "mac": "D8:BB:C1:D2:FC:CE",
+                                "uuid": "e62c423c-4ae6-4561-a371-f13dfb8e1fdc"
+                            }
+                        ]
+                    },
+                    "class": "a3399c56-20b2-43c8-8832-a8d73c998824",
+                    "height": 100,
+                    "name": "input_keyboard_agent",
+                    "simulationTime": 5000,
+                    "uuid": "7f0d18f8-6cb7-4fc3-8a90-1e4796500097",
+                    "width": 250,
+                    "x": -1377.945069972828,
+                    "y": 1413.5303382307584,
+                    "z": 3.7799999999999634
+                },
+                {
+                    "data": {
+                    },
+                    "height": 80,
+                    "isExpanded": true,
+                    "name": "",
+                    "tool": "com.ingescape.circle.tool.startsimu",
+                    "uuid": "420a897b-9a47-4743-bcde-aac9c4b4f7af",
+                    "width": 80,
+                    "x": -1579.0255052693242,
+                    "y": 1454.1734666754403,
+                    "z": 3.839999999999962
+                },
+                {
+                    "data": {
+                        "entries": [
+                            "ADRESSE_MAIL"
+                        ],
+                        "value_type": "STRING"
+                    },
+                    "height": 88,
+                    "isExpanded": true,
+                    "name": "",
+                    "tool": "com.ingescape.circle.tool.writer",
+                    "uuid": "e1e2c854-aad9-4096-99e4-97b3d8ec00c2",
+                    "width": 400.89127499056406,
+                    "x": -358.27047510615233,
+                    "y": 1832.8884279326273,
+                    "z": 3.9099999999999606
+                },
+                {
+                    "data": {
+                        "entries": [
+                            "MOT DE PASSE D'APPLICATION"
+                        ],
+                        "value_type": "STRING"
+                    },
+                    "height": 88,
+                    "isExpanded": true,
+                    "name": "",
+                    "tool": "com.ingescape.circle.tool.writer",
+                    "uuid": "ad9c711c-a380-4924-b5c3-76ccf758c5b3",
+                    "width": 398.12262774303105,
+                    "x": -357.30071238066836,
+                    "y": 1927.110136881829,
+                    "z": 3.889999999999961
+                },
+                {
+                    "data": {
+                        "entries": [
+                            "imap.gmail.com"
+                        ],
+                        "value_type": "STRING"
+                    },
+                    "height": 88,
+                    "isExpanded": true,
+                    "name": "",
+                    "tool": "com.ingescape.circle.tool.writer",
+                    "uuid": "2626c12a-c34e-4c59-82af-bb93a38e1ce7",
+                    "width": 405.04424586186406,
+                    "x": -358.85475581690065,
+                    "y": 2020.0256009190507,
+                    "z": 3.899999999999961
+                }
+            ],
+            "links": {
+                "mappings": [
+                    {
+                        "from": "manager_agent",
+                        "fromInput": "user_input",
+                        "to": "Whiteboard",
+                        "toOutput": "lastChatMessage"
+                    },
+                    {
+                        "from": "task_agent",
+                        "fromInput": "task_input",
+                        "to": "manager_agent",
+                        "toOutput": "request_to_task"
+                    },
+                    {
+                        "from": "llm_agent",
+                        "fromInput": "prompt_input",
+                        "to": "manager_agent",
+                        "toOutput": "request_to_llm"
+                    },
+                    {
+                        "from": "manager_agent",
+                        "fromInput": "llm_response",
+                        "to": "llm_agent",
+                        "toOutput": "response_output"
+                    },
+                    {
+                        "from": "manager_agent",
+                        "fromInput": "task_response",
+                        "to": "task_agent",
+                        "toOutput": "task_response"
+                    },
+                    {
+                        "from": "llm_agent",
+                        "fromInput": "prompt_input",
+                        "to": "email_agent",
+                        "toOutput": "emails_json"
+                    },
+                    {
+                        "from": "Whiteboard",
+                        "fromInput": "chatMessage",
+                        "to": "input_keyboard_agent",
+                        "toOutput": "keyboard_return"
+                    },
+                    {
+                        "from": "email_agent",
+                        "fromInput": "check_emails",
+                        "to": "manager_agent",
+                        "toOutput": "request_email_analysis"
+                    }
+                ],
+                "others": [
+                    {
+                        "destination": "ed333785-ac6e-4eb0-996b-30796228640a",
+                        "destinationIO": {
+                            "name": "clear",
+                            "type": "INPUT"
+                        },
+                        "source": "52958f15-4f84-464f-a1e6-7f10401f125b",
+                        "sourceIO": {
+                            "name": "value",
+                            "type": "OUTPUT"
+                        }
+                    },
+                    {
+                        "destination": "eb4483df-ccdb-4e30-abbf-37bd997fc7ee",
+                        "destinationIO": {
+                            "name": "wildcard",
+                            "type": "INPUT"
+                        },
+                        "source": "ed333785-ac6e-4eb0-996b-30796228640a",
+                        "sourceIO": {
+                            "name": "lastChatMessage",
+                            "type": "OUTPUT"
+                        }
+                    },
+                    {
+                        "destination": "7f0d18f8-6cb7-4fc3-8a90-1e4796500097",
+                        "destinationIO": {
+                            "name": "start",
+                            "type": "INPUT"
+                        },
+                        "source": "420a897b-9a47-4743-bcde-aac9c4b4f7af",
+                        "sourceIO": {
+                            "type": "TRIGGER_OUT"
+                        }
+                    },
+                    {
+                        "destination": "1dcdee90-6bc8-4ced-97ac-5d5471147c26",
+                        "destinationIO": {
+                            "name": "set_imap_server",
+                            "type": "INPUT"
+                        },
+                        "source": "2626c12a-c34e-4c59-82af-bb93a38e1ce7",
+                        "sourceIO": {
+                            "name": "value",
+                            "type": "OUTPUT"
+                        }
+                    },
+                    {
+                        "destination": "1dcdee90-6bc8-4ced-97ac-5d5471147c26",
+                        "destinationIO": {
+                            "name": "set_email_token_access",
+                            "type": "INPUT"
+                        },
+                        "source": "ad9c711c-a380-4924-b5c3-76ccf758c5b3",
+                        "sourceIO": {
+                            "name": "value",
+                            "type": "OUTPUT"
+                        }
+                    },
+                    {
+                        "destination": "1dcdee90-6bc8-4ced-97ac-5d5471147c26",
+                        "destinationIO": {
+                            "name": "set_email_address",
+                            "type": "INPUT"
+                        },
+                        "source": "e1e2c854-aad9-4096-99e4-97b3d8ec00c2",
+                        "sourceIO": {
+                            "name": "value",
+                            "type": "OUTPUT"
+                        }
+                    }
+                ]
+            },
+            "name": "Main view"
+        }
+    ]
+}
